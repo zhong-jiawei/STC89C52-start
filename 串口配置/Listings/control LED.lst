@@ -1,0 +1,73 @@
+C51 COMPILER V9.60.7.0   CONTROL_LED                                                       11/24/2026 22:22:23 PAGE 1   
+
+
+C51 COMPILER V9.60.7.0, COMPILATION OF MODULE CONTROL_LED
+OBJECT MODULE PLACED IN .\Objects\control LED.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE control LED.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listin
+                    -gs\control LED.lst) TABS(2) OBJECT(.\Objects\control LED.obj)
+
+line level    source
+
+   1          #include <REG52.H>
+   2          sbit P3_0=P3^0;
+   3          sbit P3_1=P3^1;
+   4          unsigned char LEDnum;
+   5          void Delay(unsigned int time);
+   6          void main()
+   7          {
+   8   1        P2 = ~0x01;
+   9   1        while(1)
+  10   1        {
+  11   2          if(P3_1==0)
+  12   2          {
+  13   3            Delay(20);
+  14   3            while(P3_1==0);
+  15   3            Delay(20);
+  16   3            
+  17   3            LEDnum++;
+  18   3            if(LEDnum>=8)
+  19   3              LEDnum=0;
+  20   3            P2=~(0x01<<LEDnum);
+  21   3          }
+  22   2          if(P3_0==0)
+  23   2          {
+  24   3            Delay(20);
+  25   3            while(P3_0==0);
+  26   3            Delay(20);
+  27   3            
+  28   3            if(LEDnum==0)
+  29   3              LEDnum=7;
+  30   3            else
+  31   3              LEDnum--;
+  32   3          }
+  33   2        }
+  34   1      }
+  35          void Delay(unsigned int xms)
+  36          {
+  37   1        unsigned char data i, j;
+  38   1        while(xms--)
+  39   1        {
+  40   2            i = 2;
+  41   2            j = 239;
+  42   2            do
+  43   2            {
+  44   3              while (--j);
+  45   3            } while (--i);
+  46   2        }
+  47   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     93    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+C51 COMPILER V9.60.7.0   CONTROL_LED                                                       11/24/2026 22:22:23 PAGE 2   
+
+   DATA SIZE        =      1    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

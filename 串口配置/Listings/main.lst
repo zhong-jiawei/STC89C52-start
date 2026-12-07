@@ -1,0 +1,53 @@
+C51 COMPILER V9.60.7.0   MAIN                                                              11/24/2026 22:30:24 PAGE 1   
+
+
+C51 COMPILER V9.60.7.0, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN .\Objects\main.obj
+COMPILER INVOKED BY: C:\Keil_v5\C51\BIN\C51.EXE main.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\main
+                    -.lst) TABS(2) OBJECT(.\Objects\main.obj)
+
+line level    source
+
+   1          #include <REG52.H>
+   2          
+   3          sbit P2_2=P2^2;
+   4          sbit P2_3=P2^3;
+   5          sbit P2_4=P2^4;
+   6          
+   7          unsigned char NixieTable[]={0x3F;0x06,0x5B,0x4F,0x66,0x6D,0x7D,0x07,0x7F,0x6F};
+*** ERROR C141 IN LINE 7 OF main.c: syntax error near ';', expected '}'
+*** ERROR C141 IN LINE 7 OF main.c: syntax error near '0x06', expected 'hdata'
+   8          
+   9          char Nixietube(unsigned char Location,Number)
+  10          {
+  11   1        switch(Location)
+  12   1        {
+  13   2          if(Location>56&&Location<49)
+  14   2          {
+  15   3            case 1:P2_4=1;P2_3=1;P2_2=1;break;
+  16   3            case 2:P2_4=1;P2_3=1;P2_2=0;break;
+  17   3            case 3:P2_4=1;P2_3=0;P2_2=1;break;
+  18   3            case 4:P2_4=1;P2_3=0;P2_2=0;break;
+  19   3            case 5:P2_4=0;P2_3=1;P2_2=1;break;
+  20   3            case 6:P2_4=0;P2_3=1;P2_2=0;break;
+  21   3            case 7:P2_4=0;P2_3=0;P2_2=1;break;
+  22   3            case 8:P2_4=0;P2_3=0;P2_2=0;break;
+  23   3          }
+  24   2          P0=NixieTable[Number]
+  25   2          else
+*** ERROR C141 IN LINE 25 OF main.c: syntax error near 'else', expected ';'
+  26   2            return erorr;
+*** ERROR C202 IN LINE 26 OF main.c: 'erorr': undefined identifier
+  27   2        }
+  28   1      }
+  29          
+  30          void main()
+  31          {
+  32   1        Nixie(2,3);
+  33   1        while(1)
+  34   1        {
+  35   2          
+  36   2        }
+  37   1      }
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  4 ERROR(S)
